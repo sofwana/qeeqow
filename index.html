@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Qeeqow — Nuryati, A.Md.Tra., S.Tr.Gz. | Nutrition Squad</title>
+
+    <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+    <style>
+        /* =========================================
+           1. DESIGN TOKENS & VARIABEL WARNA
+           ========================================= */
+        
+         :root {
+            --cream: #FDFBF7;
+            --mint: #B8F2E6;
+            --peach: #FFD6BA;
+            --lavender: #E2D4F0;
+            --butter: #FFF3B0;
+            --sage: #D8F3DC;
+            --ink: #1E1E24;
+            --ink-muted: rgba(30, 30, 36, 0.74);
+            /* Glassmorphism & Neo-Brutalism */
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-mobile: rgba(255, 255, 255, 0.9);
+            --border: 2.5px solid var(--ink);
+            --shadow-sm: 3px 3px 0px var(--ink);
+            --shadow-md: 5px 5px 0px var(--ink);
+            --shadow-lg: 7px 7px 0px var(--ink);
+            --radius-md: 14px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        }
+        /* =========================================
+           2. RESET & BASE STYLES
+           ========================================= */
+        
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            overflow-x: clip;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--ink);
+            background-color: var(--cream);
+            background-image: radial-gradient(rgba(30, 30, 36, 0.11) 1.2px, transparent 1.2px), radial-gradient(circle at 12% 10%, rgba(216, 243, 220, 0.75) 0%, transparent 42%), radial-gradient(circle at 88% 18%, rgba(184, 242, 230, 0.72) 0%, transparent 40%), radial-gradient(circle at 18% 78%, rgba(255, 214, 186, 0.65) 0%, transparent 45%), radial-gradient(circle at 85% 88%, rgba(255, 243, 176, 0.72) 0%, transparent 42%);
+            background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+            background-attachment: scroll;
+            line-height: 1.6;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+        
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1120px;
+            margin-inline: auto;
+            padding-inline: clamp(16px, 4vw, 32px);
+        }
+        /* =========================================
+           3. KOMPONEN GLOBAL (GLASS, BUTTON, BADGE)
+           ========================================= */
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .glass-card-hover:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 46px;
+            padding: 10px 22px;
+            border: var(--border);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        
+        .btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+        
+        .btn-primary {
+            background: var(--butter);
+        }
+        
+        .btn-secondary {
+            background: var(--glass-mobile);
+        }
+        
+        .btn-mint {
+            background: var(--mint);
+        }
+        
+        .btn-sage {
+            background: var(--sage);
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 6px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 3px 3px 0px var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 12px;
+        }
+        
+        @media (max-width: 767px) {
+            .glass-card,
+            .navbar-inner,
+            .mobile-drawer,
+            .id-card-body {
+                background: var(--glass-mobile);
+                backdrop-filter: blur(5px);
+                -webkit-backdrop-filter: blur(5px);
+            }
+        }
+        /* =========================================
+           4. ANIMASI CSS RINGAN (GPU TRANSFORM & OPACITY)
+           ========================================= */
+        
+        @keyframes pulseSoft {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.28);
+                opacity: 0.72;
+            }
+        }
+        
+        @keyframes floatSlow {
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        @keyframes floatGentle {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-5px) rotate(3deg);
+            }
+        }
+        
+        @keyframes steamRise {
+            0% {
+                transform: translateY(4px);
+                opacity: 0.25;
+            }
+            50% {
+                transform: translateY(-4px);
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(4px);
+                opacity: 0.25;
+            }
+        }
+        
+        @keyframes barBreathe {
+            0%,
+            100% {
+                transform: scaleY(1);
+            }
+            50% {
+                transform: scaleY(0.86);
+            }
+        }
+        
+        @keyframes sparkleTwinkle {
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 0.95;
+            }
+            50% {
+                transform: scale(0.75) rotate(15deg);
+                opacity: 0.45;
+            }
+        }
+        
+        .anim-float {
+            animation: floatSlow 3.8s ease-in-out infinite;
+        }
+        
+        .anim-float-gentle {
+            animation: floatGentle 4.2s ease-in-out infinite;
+        }
+        
+        .anim-steam {
+            animation: steamRise 3s ease-in-out infinite;
+        }
+        
+        .anim-steam-delay {
+            animation: steamRise 3s ease-in-out 1.1s infinite;
+        }
+        
+        .anim-bar {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: barBreathe 3.2s ease-in-out infinite;
+        }
+        
+        .anim-sparkle {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: sparkleTwinkle 2.8s ease-in-out infinite;
+        }
+        
+        .anim-pulse-drop {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: pulseSoft 2.6s ease-in-out infinite;
+        }
+        /* =========================================
+           5. NAVBAR STICKY GLASS-BRUTALIST
+           ========================================= */
+        
+        .navbar {
+            position: sticky;
+            top: 12px;
+            z-index: 100;
+            padding-inline: clamp(12px, 3vw, 24px);
+        }
+        
+        .navbar-inner {
+            max-width: 1040px;
+            margin-inline: auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-sm);
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.08rem;
+            min-height: 44px;
+        }
+        
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: var(--mint);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0px var(--ink);
+            display: grid;
+            place-items: center;
+            transition: transform 0.2s ease;
+        }
+        
+        .brand:hover .brand-mark {
+            transform: rotate(-8deg) scale(1.06);
+        }
+        
+        .nav-links {
+            display: none;
+            list-style: none;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(216, 243, 220, 0.75);
+            border-color: var(--ink);
+        }
+        
+        .nav-links a.nav-cta {
+            background: var(--butter);
+            border-color: var(--ink);
+            box-shadow: 2px 2px 0px var(--ink);
+        }
+        
+        .menu-toggle {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 2px solid var(--ink);
+            background: var(--cream);
+            box-shadow: 2px 2px 0px var(--ink);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        
+        .mobile-drawer {
+            display: none;
+            max-width: 1040px;
+            margin: 8px auto 0;
+            background: var(--glass-mobile);
+            border: var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-md);
+            padding: 10px;
+            flex-direction: column;
+            gap: 6px;
+        }
+        
+        .mobile-drawer.open {
+            display: flex;
+        }
+        
+        .mobile-drawer a {
+            display: flex;
+            align-items: center;
+            min-height: 46px;
+            padding: 0 14px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+        
+        .mobile-drawer a:hover,
+        .mobile-drawer a:active {
+            background: var(--sage);
+        }
+        
+        .mobile-drawer a.drawer-cta {
+            background: var(--butter);
+            border: 2px solid var(--ink);
+            justify-content: center;
+        }
+        
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+            .menu-toggle,
+            .mobile-drawer {
+                display: none !important;
+            }
+        }
+        /* =========================================
+           6. HERO SECTION & INTERACTIVE LANYARD
+           ========================================= */
+        
+        .hero {
+            min-height: calc(100svh - 76px);
+            display: flex;
+            align-items: center;
+            padding-block: clamp(28px, 5vw, 56px);
+        }
+        
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(24px, 4vw, 40px);
+            align-items: center;
+        }
+        
+        @media (min-width: 960px) {
+            .hero-grid {
+                grid-template-columns: 1.15fr 0.85fr;
+            }
+        }
+        
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 18px;
+        }
+        
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10B981;
+            border: 1.5px solid var(--ink);
+            animation: pulseSoft 2.2s ease-in-out infinite;
+        }
+        
+        .hero-intro {
+            font-family: var(--font-mono);
+            font-size: clamp(0.85rem, 1.8vw, 0.98rem);
+            color: var(--ink-muted);
+        }
+        
+        .hero-intro strong {
+            color: var(--ink);
+            box-shadow: inset 0 -7px 0 var(--sage);
+        }
+        
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.45rem);
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            min-height: 2.35em;
+        }
+        
+        .type-cursor {
+            display: inline-block;
+            width: 0.48em;
+            height: 0.88em;
+            background: var(--ink);
+            border-radius: 3px;
+            margin-left: 4px;
+            vertical-align: -0.08em;
+            animation: blink 0.9s steps(2, start) infinite;
+        }
+        
+        @keyframes blink {
+            0%,
+            49% {
+                opacity: 1;
+            }
+            50%,
+            100% {
+                opacity: 0;
+            }
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(0.96rem, 1.9vw, 1.1rem);
+            color: var(--ink-muted);
+            max-width: 56ch;
+        }
+        
+        .stagger-line {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeUp 0.55s ease forwards;
+        }
+        
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 4px;
+        }
+        /* Lanyard Stage */
+        
+        .lanyard-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        
+        .lanyard-stage {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            height: 450px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        @media (min-width: 960px) {
+            .lanyard-stage {
+                height: 510px;
+            }
+        }
+        
+        .lanyard-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 2;
+        }
+        
+        #id-card-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: clamp(228px, 64vw, 260px);
+            z-index: 5;
+            transform-origin: 50% 10px;
+            cursor: grab;
+            touch-action: none;
+            will-change: transform;
+        }
+        
+        #id-card-wrapper.is-dragging {
+            cursor: grabbing;
+        }
+        
+        .card-clip {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: -8px;
+            position: relative;
+            z-index: 6;
+            pointer-events: none;
+        }
+        
+        .clip-ring {
+            width: 24px;
+            height: 16px;
+            border: 2.5px solid var(--ink);
+            border-bottom: none;
+            border-radius: 999px 999px 0 0;
+            background: var(--cream);
+        }
+        
+        .clip-bar {
+            width: 36px;
+            height: 12px;
+            border-radius: 5px;
+            background: var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .clip-bar span {
+            width: 16px;
+            height: 3px;
+            border-radius: 99px;
+            background: var(--butter);
+        }
+        
+        .id-card-body {
+            background: linear-gradient( 145deg, rgba(255, 255, 255, 0.88) 0%, rgba(216, 243, 220, 0.56) 52%, rgba(184, 242, 230, 0.58) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: var(--border);
+            border-radius: 22px;
+            box-shadow: var(--shadow-lg);
+            padding: 14px;
+        }
+        
+        .card-slot {
+            width: 44px;
+            height: 9px;
+            margin: 0 auto 10px;
+            border-radius: 999px;
+            background: var(--cream);
+            border: 2px solid var(--ink);
+        }
+        
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+        
+        .card-pass {
+            padding: 3px 8px;
+            border-radius: 8px;
+            background: var(--butter);
+            border: 1.8px solid var(--ink);
+        }
+        
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 3.4;
+            border-radius: 14px;
+            border: 2px solid var(--ink);
+            background: linear-gradient(135deg, var(--sage), var(--cream), var(--peach));
+            overflow: hidden;
+            margin-bottom: 12px;
+            box-shadow: 3px 3px 0px var(--ink);
+            display: grid;
+            place-items: center;
+        }
+        
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+        
+        .photo-frame img.visible {
+            display: block;
+        }
+        
+        .photo-btn {
+            position: absolute;
+            right: 8px;
+            bottom: 8px;
+            min-height: 34px;
+            padding: 4px 10px;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            background: rgba(255, 255, 255, 0.94);
+            box-shadow: 2px 2px 0px var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+        }
+        
+        .photo-btn:hover {
+            background: var(--butter);
+        }
+        
+        .card-name {
+            font-family: var(--font-display);
+            font-size: 1.06rem;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+        
+        .card-role {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--ink-muted);
+            margin-bottom: 10px;
+        }
+        
+        .card-footer {
+            padding-top: 8px;
+            border-top: 2px dashed rgba(30, 30, 36, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+        }
+        
+        .lanyard-hint {
+            margin-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            border: 2px dashed rgba(30, 30, 36, 0.45);
+            background: rgba(255, 255, 255, 0.78);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--ink-muted);
+        }
+        /* =========================================
+           7. SECTION GENERAL & BENTO GRID (#tentang)
+           ========================================= */
+        
+        .section {
+            padding-block: clamp(56px, 8vw, 96px);
+        }
+        
+        .section-head {
+            margin-bottom: clamp(24px, 4vw, 38px);
+        }
+        
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+        
+        .section-desc {
+            color: var(--ink-muted);
+            max-width: 58ch;
+            font-size: 0.98rem;
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        @media (min-width: 720px) {
+            .bento-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .bento-wide {
+                grid-column: span 2;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .bento-grid {
+                grid-template-columns: 1.35fr 1fr 1fr;
+            }
+            .bento-wide {
+                grid-column: span 3;
+            }
+        }
+        
+        .bento-card {
+            padding: clamp(20px, 3vw, 26px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .bento-visual {
+            width: 100%;
+            height: 112px;
+            border-radius: 14px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .bento-card:hover .plate-rotate {
+            transform: rotate(12deg) scale(1.04);
+        }
+        
+        .plate-rotate {
+            transition: transform 0.35s ease;
+        }
+        
+        .bento-title {
+            font-family: var(--font-display);
+            font-size: 1.22rem;
+            margin-bottom: 6px;
+        }
+        
+        .bento-text {
+            color: var(--ink-muted);
+            font-size: 0.93rem;
+        }
+        
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 8px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            cursor: default;
+        }
+        
+        .skill-pill:hover {
+            transform: translateY(-3px) rotate(-1deg);
+            box-shadow: 4px 5px 0px var(--ink);
+        }
+        /* =========================================
+           8. KARYA, PROGRAM & TIPS INTERAKTIF (#karya)
+           ========================================= */
+        
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+            gap: 22px;
+        }
+        
+        .project-card {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        
+        .project-thumb {
+            height: 170px;
+            border-radius: 14px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            display: grid;
+            place-items: center;
+            margin-bottom: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .project-title {
+            font-family: var(--font-display);
+            font-size: 1.18rem;
+            margin-bottom: 6px;
+            line-height: 1.3;
+        }
+        
+        .project-desc {
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            margin-bottom: 14px;
+        }
+        
+        .tag-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        
+        .tag {
+            padding: 3px 9px;
+            border-radius: 8px;
+            border: 1.6px solid var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+        /* Kartu Catatan Gizi & Kutipan Buku Hari Ini */
+        
+        .daily-note-card {
+            margin-top: 26px;
+            padding: clamp(18px, 3vw, 24px);
+            background: linear-gradient(125deg, rgba(216, 243, 220, 0.78), rgba(255, 255, 255, 0.85), rgba(255, 243, 176, 0.7));
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+        }
+        
+        .daily-note-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1 1 320px;
+        }
+        
+        .daily-icon-box {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            border: 2px solid var(--ink);
+            background: var(--butter);
+            box-shadow: 3px 3px 0px var(--ink);
+            display: grid;
+            place-items: center;
+        }
+        
+        .daily-label {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--ink-muted);
+            margin-bottom: 4px;
+        }
+        
+        .daily-text {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--ink);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+        }
+        
+        .daily-text.is-switching {
+            opacity: 0;
+            transform: translateY(4px);
+        }
+        /* =========================================
+           9. SECTION REFLEKSI & CATATAN (#catatan)
+           ========================================= */
+        
+        .reflection-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .reflection-hint {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+        
+        .reflection-toolbar-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .reflection-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        
+        @media (min-width: 820px) {
+            .reflection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        .reflection-card {
+            padding: clamp(20px, 3.2vw, 28px);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .reflection-card--change {
+            background: linear-gradient(155deg, rgba(255, 214, 186, 0.56), rgba(255, 255, 255, 0.86) 55%, rgba(255, 243, 176, 0.58));
+        }
+        
+        .reflection-card--keep {
+            background: linear-gradient(155deg, rgba(184, 242, 230, 0.56), rgba(255, 255, 255, 0.86) 55%, rgba(226, 212, 240, 0.58));
+        }
+        
+        .reflection-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        
+        .reflection-icon-box {
+            width: 54px;
+            height: 54px;
+            flex-shrink: 0;
+            border-radius: 15px;
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            display: grid;
+            place-items: center;
+        }
+        
+        .reflection-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .reflection-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 2px solid var(--ink);
+            background: rgba(253, 251, 247, 0.92);
+            box-shadow: 3px 3px 0px var(--ink);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        
+        .reflection-item:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--ink);
+        }
+        
+        .reflection-item-main {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .reflection-num {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            border-radius: 8px;
+            border: 1.8px solid var(--ink);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            margin-top: 1px;
+        }
+        
+        .reflection-text {
+            font-size: 0.93rem;
+            line-height: 1.5;
+            word-break: break-word;
+            cursor: text;
+            flex: 1;
+        }
+        
+        .reflection-edit-input {
+            width: 100%;
+            padding: 6px 10px;
+            border: 2px solid var(--ink);
+            border-radius: 10px;
+            background: #FFFFFF;
+            font-size: 0.92rem;
+            outline: none;
+            box-shadow: 2px 2px 0px var(--ink);
+        }
+        
+        .reflection-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        
+        .icon-action-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: 1.8px solid var(--ink);
+            background: var(--cream);
+            box-shadow: 2px 2px 0px var(--ink);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            font-size: 0.82rem;
+            transition: transform 0.12s ease, background-color 0.12s ease;
+        }
+        
+        .icon-action-btn:hover {
+            transform: translate(-1px, -1px);
+            background: var(--butter);
+        }
+        
+        .icon-action-btn--del:hover {
+            background: var(--peach);
+        }
+        
+        .add-note-form {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+        
+        .add-note-input {
+            flex: 1;
+            min-width: 0;
+            padding: 10px 14px;
+            border: 2px solid var(--ink);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.94);
+            font-size: 0.9rem;
+            outline: none;
+            transition: box-shadow 0.15s ease;
+        }
+        
+        .add-note-input:focus {
+            box-shadow: 3px 3px 0px var(--ink);
+        }
+        
+        .reflection-empty {
+            padding: 14px;
+            border-radius: 12px;
+            border: 2px dashed rgba(30, 30, 36, 0.35);
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+        /* =========================================
+           10. MODAL DETAIL PROGRAM (GLASS-BRUTALIST)
+           ========================================= */
+        
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 300;
+            background: rgba(30, 30, 36, 0.48);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        
+        .modal-backdrop.open {
+            display: flex;
+        }
+        
+        .modal-box {
+            width: 100%;
+            max-width: 540px;
+            background: var(--cream);
+            border: var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            padding: clamp(20px, 3.5vw, 28px);
+            position: relative;
+            animation: fadeUp 0.22s ease forwards;
+        }
+        
+        .modal-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        
+        .modal-close {
+            width: 38px;
+            height: 38px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            border: 2px solid var(--ink);
+            background: var(--peach);
+            box-shadow: 2px 2px 0px var(--ink);
+            font-weight: 700;
+            cursor: pointer;
+            display: grid;
+            place-items: center;
+        }
+        
+        .modal-close:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0px var(--ink);
+        }
+        
+        .modal-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 16px 0 20px;
+        }
+        
+        .modal-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 0.92rem;
+            background: rgba(216, 243, 220, 0.45);
+            border: 1.5px solid var(--ink);
+            border-radius: 10px;
+            padding: 8px 12px;
+        }
+        /* =========================================
+           11. FOOTER, SCROLL REVEAL & TOAST
+           ========================================= */
+        
+        .footer {
+            padding: 28px 16px 42px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            color: var(--ink-muted);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+        
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 400;
+            padding: 12px 18px;
+            border-radius: 14px;
+            border: 2px solid var(--ink);
+            background: var(--mint);
+            box-shadow: var(--shadow-md);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            opacity: 0;
+            transform: translateY(16px);
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* =========================================
+           12. PREFERS-REDUCED-MOTION
+           ========================================= */
+        
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .type-cursor,
+            .status-dot,
+            .anim-float,
+            .anim-float-gentle,
+            .anim-steam,
+            .anim-steam-delay,
+            .anim-bar,
+            .anim-sparkle,
+            .anim-pulse-drop {
+                animation: none !important;
+            }
+            .stagger-line,
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                animation: none !important;
+                transition: none !important;
+            }
+            .btn,
+            .glass-card,
+            .skill-pill {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- =========================================
+         NAVBAR STICKY GLASS-BRUTALIST
+         ========================================= -->
+    <header class="navbar">
+        <nav class="navbar-inner" aria-label="Navigasi Utama">
+            <a href="#beranda" class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <!-- Ikon Daun Minimalis -->
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E1E24" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M19 5C11 5 6 10 5 19C14 18 19 13 19 5Z" fill="#D8F3DC" />
+                        <path d="M5 19L13 11" />
+                    </svg>
+                </span>
+                <span>qeeqow.gz</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#proyek">Program</a></li>
+                <li><a href="#catatan" class="nav-cta">Refleksi</a></li>
+            </ul>
+
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                    <path d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-drawer" class="mobile-drawer" aria-label="Menu Mobile">
+            <a href="#beranda" class="drawer-link">Beranda</a>
+            <a href="#tentang" class="drawer-link">Tentang Saya</a>
+            <a href="#proyek" class="drawer-link">Program &amp; Karya</a>
+            <a href="#catatan" class="drawer-link drawer-cta">Refleksi &amp; Catatan</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- =========================================
+             HERO SECTION & INTERACTIVE LANYARD
+             ========================================= -->
+        <section id="beranda" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <div class="badge" style="background: var(--mint);">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span>qeeqow • Ahli Gizi</span>
+                    </div>
+
+                    <p class="hero-intro">
+                        Halo, saya <strong>Nuryati</strong> — Nutritionist &amp; Book Enthusiast.
+                    </p>
+
+                    <h1 class="hero-title">
+                        <span id="typewriter-text">Edukasi Gizi Berbasis Sains.</span><span class="type-cursor" aria-hidden="true"></span>
+                    </h1>
+
+                    <p id="hero-subtitle" class="hero-subtitle">
+                        <span class="stagger-line" style="animation-delay: 0.1s;">Menghadirkan pendekatan gizi berbasis ilmu pengetahuan</span>
+                        <span class="stagger-line" style="animation-delay: 0.25s;">yang ramah, realistis, dan mudah diterapkan</span>
+                        <span class="stagger-line" style="animation-delay: 0.4s;">untuk keseharian yang lebih bugar dan menyenangkan.</span>
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#proyek" class="btn btn-primary">
+                            <span>Lihat Program</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                        <a href="#catatan" class="btn btn-secondary">
+                            <span>Catatan Refleksi</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Interactive Physics Lanyard ID Card -->
+                <div class="lanyard-column">
+                    <div id="lanyard-stage" class="lanyard-stage">
+                        <svg class="lanyard-svg" aria-hidden="true">
+                            <path id="lanyard-strap" fill="none" stroke="#1E1E24" stroke-width="14" stroke-linecap="round" />
+                            <path id="lanyard-strap-inner" fill="none" stroke="#D8F3DC" stroke-width="9" stroke-linecap="round" />
+                            <g id="lanyard-anchor">
+                                <rect x="-22" y="0" width="44" height="14" rx="5" fill="#FFF3B0" stroke="#1E1E24" stroke-width="2.5" />
+                                <circle cx="0" cy="14" r="5" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2.5" />
+                            </g>
+                        </svg>
+
+                        <div id="id-card-wrapper" role="region" aria-label="Kartu identitas interaktif Ahli Gizi yang dapat ditarik">
+                            <div class="card-clip" aria-hidden="true">
+                                <div class="clip-ring"></div>
+                                <div class="clip-bar"><span></span></div>
+                            </div>
+
+                            <div class="id-card-body">
+                                <div class="card-slot" aria-hidden="true"></div>
+
+                                <div class="card-meta">
+                                    <span class="card-pass">NUTRITION PASS</span>
+                                    <span>2026</span>
+                                </div>
+
+                                <div class="photo-frame">
+                                    <!-- Ilustrasi Avatar Default SVG Bernuansa Ahli Gizi Pastel -->
+                                    <svg id="default-avatar" width="118" height="118" viewBox="0 0 120 120" fill="none" aria-label="Ilustrasi Avatar Ahli Gizi">
+                                        <!-- Lingkaran Latar -->
+                                        <circle cx="60" cy="60" r="50" fill="#FFF3B0" stroke="#1E1E24" stroke-width="3.2" />
+                                        <!-- Jas / Baju Pastel Sage -->
+                                        <path d="M25 103C30 82 44 74 60 74C76 74 90 82 95 103" fill="#B8F2E6" stroke="#1E1E24" stroke-width="3.2" stroke-linecap="round" />
+                                        <!-- Kerah Putih -->
+                                        <path d="M48 75L60 88L72 75" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2.5" stroke-linejoin="round" />
+                                        <!-- Pin Daun/Apel Kecil di Baju -->
+                                        <circle cx="75" cy="90" r="5.5" fill="#FFD6BA" stroke="#1E1E24" stroke-width="2" />
+                                        <path d="M75 84.5C76 81.5 79 81 80 83" stroke="#1E1E24" stroke-width="2" stroke-linecap="round" />
+                                        <!-- Hijab / Rambut Pastel Lavender Lembut -->
+                                        <path d="M36 56C36 37 46 27 60 27C74 27 84 37 84 56C84 68 78 75 73 77H47C42 75 36 68 36 56Z" fill="#E2D4F0" stroke="#1E1E24" stroke-width="3.2" />
+                                        <!-- Wajah -->
+                                        <circle cx="60" cy="53" r="17.5" fill="#FFD6BA" stroke="#1E1E24" stroke-width="3" />
+                                        <!-- Mata & Senyum Ramah -->
+                                        <circle cx="53.5" cy="52" r="2.2" fill="#1E1E24" />
+                                        <circle cx="66.5" cy="52" r="2.2" fill="#1E1E24" />
+                                        <circle cx="48.5" cy="56" r="2.5" fill="#FFAD9E" opacity="0.7" />
+                                        <circle cx="71.5" cy="56" r="2.5" fill="#FFAD9E" opacity="0.7" />
+                                        <path d="M55 59.5C57.5 62 62.5 62 65 59.5" stroke="#1E1E24" stroke-width="2.4" stroke-linecap="round" />
+                                    </svg>
+
+                                    <img id="custom-photo" src="qeeqow.jpeg" alt="Foto profil pilihan pengguna" />
+
+                                    <button id="change-photo-btn" class="photo-btn" type="button">
+                                        <span>📷</span>
+                                        
+                                    </button>
+                                    <input id="photo-input" type="file" accept="image/*" hidden />
+                                </div>
+
+                                <h2 class="card-name">Nuryati, A.Md.Tra., S.Tr.Gz.</h2>
+                                <p class="card-role">Nutrition Squad • Ahli Gizi</p>
+
+                                <div class="card-footer">
+                                    <span>ID: GZ-2026</span>
+                                    <svg width="68" height="18" viewBox="0 0 68 18" fill="#1E1E24" aria-hidden="true">
+                                        <rect x="0" y="1" width="3" height="16" />
+                                        <rect x="5" y="1" width="2" height="16" />
+                                        <rect x="9" y="1" width="4" height="16" />
+                                        <rect x="16" y="1" width="2" height="16" />
+                                        <rect x="21" y="1" width="5" height="16" />
+                                        <rect x="29" y="1" width="2" height="16" />
+                                        <rect x="34" y="1" width="3" height="16" />
+                                        <rect x="40" y="1" width="5" height="16" />
+                                        <rect x="48" y="1" width="2" height="16" />
+                                        <rect x="53" y="1" width="4" height="16" />
+                                        <rect x="60" y="1" width="2" height="16" />
+                                        <rect x="64" y="1" width="4" height="16" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 01 // TENTANG SAYA (BENTO GRID)
+             ========================================= -->
+        <section id="tentang" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag" style="background: var(--sage);">01 // Tentang Saya</span>
+                    <h2 class="section-title">Ilmu Gizi yang Hangat & Membumi</h2>
+                    <p class="section-desc">
+                        Memadukan literasi ilmiah dengan kebiasaan makan sehari-hari agar hidup sehat terasa ringan, fleksibel, dan berkelanjutan.
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Card 1: Bio Singkat + Ilustrasi Buku & Apel Melayang -->
+                    <article class="glass-card glass-card-hover bento-card reveal">
+                        <div class="bento-visual" style="background: linear-gradient(135deg, var(--peach), var(--cream), var(--lavender));">
+                            <svg width="160" height="96" viewBox="0 0 160 96" fill="none" aria-hidden="true">
+                                <!-- Buku Terbuka -->
+                                <g class="anim-float">
+                                    <path d="M26 72C26 72 52 65 80 74C108 65 134 72 134 72V34C134 34 108 27 80 36C52 27 26 34 26 34V72Z" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2.5" stroke-linejoin="round" />
+                                    <path d="M80 36V74" stroke="#1E1E24" stroke-width="2.5" />
+                                    <path d="M38 46H68M38 55H64M92 46H122M92 55H116" stroke="#1E1E24" stroke-width="2" stroke-linecap="round" opacity="0.55" />
+                                </g>
+                                <!-- Apel & Daun Melayang di Atas Buku -->
+                                <g class="anim-float-gentle">
+                                    <circle cx="80" cy="24" r="11" fill="#FFD6BA" stroke="#1E1E24" stroke-width="2.2" />
+                                    <path d="M80 13C82 8 87 7 90 10C87 13 83 14 80 13Z" fill="#B8F2E6" stroke="#1E1E24" stroke-width="2" stroke-linejoin="round" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="bento-title">Bio Singkat</h3>
+                            <p class="bento-text">
+                                Saya <strong>Nuryati (Qeeqow)</strong>, seorang Ahli Gizi & pecinta buku. Saya percaya edukasi gizi terbaik bukan tentang larangan ketat, melainkan pemahaman berbasis bukti yang disesuaikan dengan ritme hidup setiap individu.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Pendekatan Gizi Seimbang (Isi Piringku) -->
+                    <article class="glass-card glass-card-hover bento-card reveal" style="background: rgba(184, 242, 230, 0.52);">
+                        <div class="bento-visual" style="background: rgba(253, 251, 247, 0.85);">
+                            <svg class="plate-rotate" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                                <!-- Piring Utama -->
+                                <circle cx="48" cy="48" r="38" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2.5" />
+                                <!-- Sektor Sayur (Sage) -->
+                                <path d="M48 48V15A33 33 0 0 1 81 48Z" fill="#D8F3DC" stroke="#1E1E24" stroke-width="2" />
+                                <!-- Sektor Buah (Lavender) -->
+                                <path d="M48 48H81A33 33 0 0 1 48 81Z" fill="#E2D4F0" stroke="#1E1E24" stroke-width="2" />
+                                <!-- Sektor Karbohidrat (Butter) -->
+                                <path d="M48 48V81A33 33 0 0 1 15 48Z" fill="#FFF3B0" stroke="#1E1E24" stroke-width="2" />
+                                <!-- Sektor Lauk Protein (Peach) -->
+                                <path d="M48 48H15A33 33 0 0 1 48 15Z" fill="#FFD6BA" stroke="#1E1E24" stroke-width="2" />
+                                <!-- Titik Tengah -->
+                                <circle cx="48" cy="48" r="5" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="bento-title">Gizi Seimbang</h3>
+                            <p class="bento-text">
+                                Menerapkan prinsip <strong>Isi Piringku</strong> yang proporsional antara karbohidrat, protein, sayur, buah, serta hidrasi cukup tanpa membuat stres.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Literasi & Bacaan -->
+                    <article class="glass-card glass-card-hover bento-card reveal" style="background: rgba(255, 243, 176, 0.56);">
+                        <div class="bento-visual" style="background: rgba(253, 251, 247, 0.85);">
+                            <svg width="136" height="94" viewBox="0 0 136 94" fill="none" aria-hidden="true">
+                                <!-- Buku Terbuka -->
+                                <g class="anim-float">
+                                    <path d="M24 72C24 72 46 66 68 74C90 66 112 72 112 72V36C112 36 90 30 68 38C46 30 24 36 24 36V72Z" fill="#E2D4F0" stroke="#1E1E24" stroke-width="2.4" stroke-linejoin="round" />
+                                    <path d="M68 38V74" stroke="#1E1E24" stroke-width="2.2" />
+                                    <path d="M35 48H58M35 56H54M78 48H101M78 56H97" stroke="#1E1E24" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                                </g>
+                                <!-- Kilau Bintang Ringan -->
+                                <path class="anim-sparkle" d="M68 10L70.5 16.5L77 19L70.5 21.5L68 28L65.5 21.5L59 19L65.5 16.5L68 10Z" fill="#FFF3B0" stroke="#1E1E24" stroke-width="1.8" stroke-linejoin="round" />
+                                <path class="anim-sparkle" style="animation-delay: 0.9s;" d="M108 16L109.8 20.2L114 22L109.8 23.8L108 28L106.2 23.8L102 22L106.2 20.2L108 16Z" fill="#B8F2E6" stroke="#1E1E24" stroke-width="1.6" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="bento-title">Literasi & Bacaan</h3>
+                            <p class="bento-text">
+                                Gemar mengulas buku gizi, pengembangan diri, dan bacaan populer untuk diterjemahkan menjadi catatan sehat yang mudah dipahami.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- Card Wide: Keahlian & Fokus Gizi -->
+                    <article class="glass-card bento-card bento-wide reveal">
+                        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;">
+                            <h3 class="bento-title" style="margin-bottom: 0;">Keahlian & Fokus Gizi</h3>
+                            <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--ink-muted);">Nutrition Squad • Evidence-Based</span>
+                        </div>
+                        <div class="skill-list">
+                            <span class="skill-pill" style="background: var(--mint);">💬 Konseling Gizi</span>
+                            <span class="skill-pill" style="background: var(--butter);">🥗 Meal Planning</span>
+                            <span class="skill-pill" style="background: var(--peach);">🥣 Edukasi MPASI</span>
+                            <span class="skill-pill" style="background: var(--sage);">⚖️ Gizi Seimbang</span>
+                            <span class="skill-pill" style="background: var(--lavender);">📚 Literasi Buku</span>
+                            <span class="skill-pill" style="background: var(--cream);">🌿 Kesehatan Masyarakat</span>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Mini Widget Interaktif: Catatan Gizi & Kutipan Buku Hari Ini -->
+                <div id="tips-harian" class="glass-card daily-note-card reveal">
+                    <div class="daily-note-left">
+                        <div class="daily-icon-box" aria-hidden="true">
+                            <svg class="anim-float-gentle" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E1E24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18h6" />
+                                <path d="M10 22h4" />
+                                <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#FDFBF7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <p class="daily-label">Catatan Gizi & Kutipan Buku Hari Ini</p>
+                            <p id="daily-tip-text" class="daily-text">
+                                "Pola makan sehat bukan soal kesempurnaan di satu kali makan, melainkan konsistensi kecil yang diulang setiap hari."
+                            </p>
+                        </div>
+                    </div>
+                    <button id="shuffle-tip-btn" type="button" class="btn btn-sage">
+                        <span>Acak Tips</span>
+                        <span aria-hidden="true">↻</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 02 // KARYA & PROGRAM (#proyek)
+             ========================================= -->
+        <section id="proyek" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag" style="background: var(--peach);">02 // Karya &amp; Program</span>
+                    <h2 class="section-title">Program &amp; Modul Pilihan</h2>
+                    <p class="section-desc">
+                        Kumpulan panduan praktis, pemetaan nutrisi, dan materi literasi gizi yang dirancang agar mudah dipraktikkan sehari-hari.
+                    </p>
+                </div>
+
+                <div class="project-grid">
+                    <!-- Kartu 1: Panduan Isi Piringku & Meal Prep 7 Hari -->
+                    <article class="glass-card glass-card-hover project-card reveal">
+                        <div>
+                            <div class="project-thumb" style="background: linear-gradient(135deg, var(--sage), var(--cream), var(--butter));">
+                                <svg width="190" height="135" viewBox="0 0 190 135" fill="none" aria-hidden="true">
+                                    <!-- Uap Hangat Melayang -->
+                                    <path class="anim-steam" d="M68 24C65 18 71 14 68 8" stroke="#1E1E24" stroke-width="2.2" stroke-linecap="round" />
+                                    <path class="anim-steam-delay" d="M95 20C92 14 98 10 95 4" stroke="#1E1E24" stroke-width="2.2" stroke-linecap="round" />
+                                    <path class="anim-steam" d="M122 24C119 18 125 14 122 8" stroke="#1E1E24" stroke-width="2.2" stroke-linecap="round" />
+                                    <!-- Kotak Bento Sehat -->
+                                    <rect x="26" y="34" width="138" height="84" rx="16" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2.6" />
+                                    <!-- Sekat Karbo (Nasi) -->
+                                    <rect x="35" y="43" width="56" height="32" rx="8" fill="#FFF3B0" stroke="#1E1E24" stroke-width="2" />
+                                    <circle cx="52" cy="59" r="3" fill="#1E1E24" opacity="0.35" />
+                                    <circle cx="64" cy="54" r="3" fill="#1E1E24" opacity="0.35" />
+                                    <circle cx="74" cy="63" r="3" fill="#1E1E24" opacity="0.35" />
+                                    <!-- Sekat Protein -->
+                                    <rect x="35" y="81" width="56" height="28" rx="8" fill="#FFD6BA" stroke="#1E1E24" stroke-width="2" />
+                                    <path d="M46 95H80" stroke="#1E1E24" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round" />
+                                    <!-- Sekat Sayur (Brokoli) -->
+                                    <rect x="97" y="43" width="58" height="38" rx="8" fill="#D8F3DC" stroke="#1E1E24" stroke-width="2" />
+                                    <circle cx="116" cy="59" r="7" fill="#B8F2E6" stroke="#1E1E24" stroke-width="1.8" />
+                                    <circle cx="128" cy="57" r="8" fill="#B8F2E6" stroke="#1E1E24" stroke-width="1.8" />
+                                    <circle cx="137" cy="63" r="6" fill="#B8F2E6" stroke="#1E1E24" stroke-width="1.8" />
+                                    <!-- Sekat Buah -->
+                                    <rect x="97" y="87" width="58" height="22" rx="8" fill="#E2D4F0" stroke="#1E1E24" stroke-width="2" />
+                                    <circle cx="115" cy="98" r="5" fill="#FFD6BA" stroke="#1E1E24" stroke-width="1.8" />
+                                    <circle cx="135" cy="98" r="5" fill="#FFF3B0" stroke="#1E1E24" stroke-width="1.8" />
+                                </svg>
+                            </div>
+                            <h3 class="project-title">Panduan "Isi Piringku" &amp; Meal Prep 7 Hari</h3>
+                            <p class="project-desc">
+                                Modul menu mingguan bergizi seimbang lengkap dengan daftar belanja hemat waktu untuk pekerja dan keluarga.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="tag-row">
+                                <span class="tag" style="background: var(--sage);">Meal Plan</span>
+                                <span class="tag" style="background: var(--butter);">Gizi Seimbang</span>
+                                <span class="tag" style="background: var(--peach);">Praktis</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary detail-btn" data-program="meal-prep" style="width: 100%;">
+                                Lihat Detail ↗
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Kartu 2: NutriLog — Peta Makro & Hidrasi Harian -->
+                    <article class="glass-card glass-card-hover project-card reveal">
+                        <div>
+                            <div class="project-thumb" style="background: linear-gradient(135deg, var(--mint), var(--cream), var(--lavender));">
+                                <svg width="190" height="135" viewBox="0 0 190 135" fill="none" aria-hidden="true">
+                                    <!-- Panel Dashboard Mini -->
+                                    <rect x="22" y="20" width="146" height="96" rx="14" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2.6" />
+                                    <!-- 4 Batang Grafik Makronutrien -->
+                                    <rect class="anim-bar" style="animation-delay: 0s;" x="38" y="54" width="18" height="46" rx="5" fill="#FFF3B0" stroke="#1E1E24" stroke-width="2" />
+                                    <rect class="anim-bar" style="animation-delay: 0.4s;" x="64" y="38" width="18" height="62" rx="5" fill="#FFD6BA" stroke="#1E1E24" stroke-width="2" />
+                                    <rect class="anim-bar" style="animation-delay: 0.8s;" x="90" y="64" width="18" height="36" rx="5" fill="#E2D4F0" stroke="#1E1E24" stroke-width="2" />
+                                    <rect class="anim-bar" style="animation-delay: 1.2s;" x="116" y="46" width="18" height="54" rx="5" fill="#D8F3DC" stroke="#1E1E24" stroke-width="2" />
+                                    <!-- Garis Dasar -->
+                                    <path d="M32 100H140" stroke="#1E1E24" stroke-width="2.2" stroke-linecap="round" />
+                                    <!-- Tetes Air Hidrasi Berdenyut -->
+                                    <path class="anim-pulse-drop" d="M150 48C150 48 159 60 159 66C159 71 155 75 150 75C145 75 141 71 141 66C141 60 150 48 150 48Z" fill="#B8F2E6" stroke="#1E1E24" stroke-width="2.2" />
+                                </svg>
+                            </div>
+                            <h3 class="project-title">NutriLog — Peta Makro &amp; Hidrasi Harian</h3>
+                            <p class="project-desc">
+                                Lembar pantau asupan karbohidrat, protein, lemak, serat, serta target minum harian yang visual dan mudah diisi.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="tag-row">
+                                <span class="tag" style="background: var(--mint);">Analisis Gizi</span>
+                                <span class="tag" style="background: var(--lavender);">Makronutrien</span>
+                                <span class="tag" style="background: var(--butter);">Edukasi</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary detail-btn" data-program="nutrilog" style="width: 100%;">
+                                Lihat Detail ↗
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Kartu 3: Buku Saku MPASI & Mitos vs Fakta Diet -->
+                    <article class="glass-card glass-card-hover project-card reveal">
+                        <div>
+                            <div class="project-thumb" style="background: linear-gradient(135deg, var(--peach), var(--cream), var(--lavender));">
+                                <svg width="190" height="135" viewBox="0 0 190 135" fill="none" aria-hidden="true">
+                                    <!-- Bintang Literasi Berkilau -->
+                                    <path class="anim-sparkle" d="M40 24L42 29L47 31L42 33L40 38L38 33L33 31L38 29L40 24Z" fill="#FFF3B0" stroke="#1E1E24" stroke-width="1.7" />
+                                    <path class="anim-sparkle" style="animation-delay: 0.9s;" d="M152 22L154 27L159 29L154 31L152 36L150 31L145 29L150 27L152 22Z" fill="#B8F2E6" stroke="#1E1E24" stroke-width="1.7" />
+                                    <!-- Buku Saku Terbuka -->
+                                    <g class="anim-float">
+                                        <path d="M34 104C34 104 64 96 95 106C126 96 156 104 156 104V44C156 44 126 36 95 46C64 36 34 44 34 44V104Z" fill="#FDFBF7" stroke="#1E1E24" stroke-width="2.6" stroke-linejoin="round" />
+                                        <path d="M95 46V106" stroke="#1E1E24" stroke-width="2.5" />
+                                        <!-- Pita Pembatas -->
+                                        <path d="M107 43V80L113 74L119 80V41" fill="#FFD6BA" stroke="#1E1E24" stroke-width="2" stroke-linejoin="round" />
+                                        <!-- Apel Mini di Halaman Kiri -->
+                                        <circle cx="64" cy="70" r="11" fill="#FFD6BA" stroke="#1E1E24" stroke-width="2" />
+                                        <path d="M64 59C66 54 71 54 73 57" stroke="#1E1E24" stroke-width="2" stroke-linecap="round" />
+                                        <!-- Garis Teks di Halaman Kanan -->
+                                        <path d="M126 58H146M126 68H144M106 88H144" stroke="#1E1E24" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                                    </g>
+                                </svg>
+                            </div>
+                            <h3 class="project-title">Buku Saku MPASI &amp; Mitos vs Fakta Diet</h3>
+                            <p class="project-desc">
+                                E-booklet ringan yang mengulas tekstur MPASI bertahap sekaligus meluruskan mitos diet populer dengan referensi ilmiah.
+                            </p>
+                        </div>
+                        <div>
+                            <div class="tag-row">
+                                <span class="tag" style="background: var(--peach);">E-Booklet</span>
+                                <span class="tag" style="background: var(--sage);">Gizi Keluarga</span>
+                                <span class="tag" style="background: var(--lavender);">Literasi</span>
+                            </div>
+                            <button type="button" class="btn btn-secondary detail-btn" data-program="buku-saku" style="width: 100%;">
+                                Lihat Detail ↗
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================
+             SECTION 03 // REFLEKSI & CATATAN (#catatan)
+             ========================================= -->
+        <section id="catatan" class="section">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="section-tag" style="background: var(--butter);">03 // Refleksi &amp; Catatan</span>
+                    <h2 class="section-title">Hal yang Perlu &amp; Tidak Perlu Dirubah</h2>
+                    <p class="section-desc">
+                        Ruang evaluasi personal untuk menempatkan kalimat mengenai hal-hal yang perlu diperbaiki serta hal-hal baik yang layak dipertahankan. Dari yang saya kenal selama ini 5 tahun atau 7 tahun gapernah ketemu nih wkwk
+                    </p>
+                </div>
+
+                <!-- Bar Aksi Cepat -->
+                <div class="reflection-toolbar reveal">
+                    <span class="reflection-hint">✦ Klik teks atau ikon ✎ untuk mengedit langsung (tersimpan otomatis di browser)</span>
+                    <div class="reflection-toolbar-actions">
+                        <button id="copy-notes-btn" type="button" class="btn btn-primary" style="min-height: 42px; padding: 8px 16px; font-size: 0.86rem;">
+                            <span>📋 Salin Semua Catatan</span>
+                        </button>
+                        <button id="reset-notes-btn" type="button" class="btn btn-secondary" style="min-height: 42px; padding: 8px 16px; font-size: 0.86rem;">
+                            <span>↺ Reset Contoh</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2 Kartu Refleksi Berdampingan -->
+                <!-- CATATAN: Anda dapat mengubah kalimat bawaan langsung pada variabel DEFAULT_REFLECTIONS di bagian <script> di bawah -->
+                <div class="reflection-grid">
+                    <!-- KARTU 1: Hal yang Perlu Dirubah -->
+                    <article class="glass-card glass-card-hover reflection-card reflection-card--change reveal">
+                        <div class="reflection-head">
+                            <div>
+                                <span class="section-tag" style="background: var(--peach); margin-bottom: 8px;">PERLU DIRUBAH</span>
+                                <h3 style="font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25;">
+                                    Hal yang Perlu Dirubah
+                                </h3>
+                            </div>
+                            <div class="reflection-icon-box" style="background: var(--butter);" aria-hidden="true">
+                                <!-- Ilustrasi SVG Pensil & Panah Pembaruan -->
+                                <svg class="anim-float-gentle" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E1E24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="#FFD6BA" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <ul id="list-change" class="reflection-list" aria-label="Daftar hal yang perlu dirubah"></ul>
+
+                        <form id="form-change" class="add-note-form" autocomplete="off">
+                            <input id="input-change" class="add-note-input" type="text" placeholder="Tulis hal yang perlu dirubah..." aria-label="Tambah hal yang perlu dirubah" />
+                            <button type="submit" class="btn btn-primary" style="min-height: 42px; padding: 8px 14px; font-size: 0.85rem;">
+                                + Tambah
+                            </button>
+                        </form>
+                    </article>
+
+                    <!-- KARTU 2: Hal yang Tidak Perlu Dirubah -->
+                    <article class="glass-card glass-card-hover reflection-card reflection-card--keep reveal">
+                        <div class="reflection-head">
+                            <div>
+                                <span class="section-tag" style="background: var(--mint); margin-bottom: 8px;">PERTAHANKAN</span>
+                                <h3 style="font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25;">
+                                    Hal yang Tidak Perlu Dirubah
+                                </h3>
+                            </div>
+                            <div class="reflection-icon-box" style="background: var(--lavender);" aria-hidden="true">
+                                <!-- Ilustrasi SVG Perisai Hati / Bintang -->
+                                <svg class="anim-pulse-drop" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1E1E24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="#B8F2E6" />
+                                    <path d="M9.5 11.5l1.8 1.8 3.5-3.8" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <ul id="list-keep" class="reflection-list" aria-label="Daftar hal yang tidak perlu dirubah"></ul>
+
+                        <form id="form-keep" class="add-note-form" autocomplete="off">
+                            <input id="input-keep" class="add-note-input" type="text" placeholder="Tulis hal yang perlu dipertahankan..." aria-label="Tambah hal yang tidak perlu dirubah" />
+                            <button type="submit" class="btn btn-mint" style="min-height: 42px; padding: 8px 14px; font-size: 0.85rem;">
+                                + Tambah
+                            </button>
+                        </form>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Minimalis -->
+    <footer class="footer">
+        <p>© 2026 Wlee.dev</p>
+    </footer>
+
+    <!-- Modal Detail Program (Glass-Brutalist) -->
+    <div id="program-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-box">
+            <div class="modal-top">
+                <div>
+                    <span id="modal-tag" class="section-tag" style="background: var(--mint); margin-bottom: 8px;">Program Gizi</span>
+                    <h3 id="modal-title" style="font-family: var(--font-display); font-size: 1.35rem; line-height: 1.25;"></h3>
+                </div>
+                <button id="modal-close-btn" class="modal-close" type="button" aria-label="Tutup detail program">✕</button>
+            </div>
+            <p id="modal-desc" style="color: var(--ink-muted); font-size: 0.94rem;"></p>
+            <ul id="modal-points" class="modal-list"></ul>
+            <button type="button" id="modal-cta-btn" class="btn btn-primary" style="width: 100%;">
+                Tutup Detail ✓
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi Ringan -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            /* -----------------------------------------
+               1. TOAST NOTIFIKASI
+               ----------------------------------------- */
+            const toastEl = document.getElementById('toast');
+            let toastTimer = null;
+
+            function showToast(message) {
+                toastEl.textContent = message;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2600);
+            }
+
+            /* -----------------------------------------
+               2. NAVBAR MOBILE DRAWER
+               ----------------------------------------- */
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+
+            menuToggle.addEventListener('click', () => {
+                const isOpen = mobileDrawer.classList.toggle('open');
+                menuToggle.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            mobileDrawer.querySelectorAll('a').forEach((link) => {
+                link.addEventListener('click', () => {
+                    mobileDrawer.classList.remove('open');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            /* -----------------------------------------
+               3. TYPEWRITER HERO (FRASA AHLI GIZI)
+               ----------------------------------------- */
+            const phrases = [
+                'Edukasi Gizi Berbasis Sains.',
+                'Merancang Pola Makan Seimbang.',
+                'Ahli Gizi & Pecinta Buku.',
+            ];
+            const typeEl = document.getElementById('typewriter-text');
+            let phraseIdx = 0;
+            let charIdx = phrases[0].length;
+            let isDeleting = true;
+            let typeTimer = null;
+            let isHeroVisible = true;
+
+            function stepTypewriter() {
+                if (prefersReducedMotion || !isHeroVisible) return;
+
+                const current = phrases[phraseIdx];
+                if (!isDeleting) {
+                    charIdx++;
+                    typeEl.textContent = current.slice(0, charIdx);
+                    if (charIdx === current.length) {
+                        isDeleting = true;
+                        typeTimer = setTimeout(stepTypewriter, 2000);
+                        return;
+                    }
+                    typeTimer = setTimeout(stepTypewriter, 70);
+                } else {
+                    charIdx--;
+                    typeEl.textContent = current.slice(0, charIdx);
+                    if (charIdx === 0) {
+                        isDeleting = false;
+                        phraseIdx = (phraseIdx + 1) % phrases.length;
+                        typeTimer = setTimeout(stepTypewriter, 350);
+                        return;
+                    }
+                    typeTimer = setTimeout(stepTypewriter, 38);
+                }
+            }
+
+            if (!prefersReducedMotion) {
+                typeTimer = setTimeout(stepTypewriter, 1800);
+            }
+
+            /* -----------------------------------------
+               4. GANTI FOTO ID CARD (FILEREADER)
+               ----------------------------------------- */
+            const changePhotoBtn = document.getElementById('change-photo-btn');
+            const photoInput = document.getElementById('photo-input');
+            const customPhoto = document.getElementById('custom-photo');
+            const defaultAvatar = document.getElementById('default-avatar');
+
+            changePhotoBtn.addEventListener('pointerdown', (e) => e.stopPropagation());
+            changePhotoBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                photoInput.click();
+            });
+
+            photoInput.addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    customPhoto.src = ev.target.result;
+                    customPhoto.classList.add('visible');
+                    defaultAvatar.style.display = 'none';
+                    showToast('✓ Foto ID Card berhasil diperbarui!');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            /* -----------------------------------------
+               5. INTERACTIVE PHYSICS LANYARD ID CARD
+               ----------------------------------------- */
+            const heroSection = document.getElementById('beranda');
+            const stage = document.getElementById('lanyard-stage');
+            const card = document.getElementById('id-card-wrapper');
+            const anchorEl = document.getElementById('lanyard-anchor');
+            const strapOuter = document.getElementById('lanyard-strap');
+            const strapInner = document.getElementById('lanyard-strap-inner');
+
+            const REST_LEN = 112;
+            const GRAVITY = 0.58;
+            const SPRING_K = 0.09;
+            const DAMPING = 0.935;
+
+            let anchor = {
+                x: 160,
+                y: 14
+            };
+            let pos = {
+                x: 160,
+                y: 126
+            };
+            let vel = {
+                x: 0,
+                y: 0
+            };
+            let angle = 0;
+            let angVel = 0;
+
+            let isDragging = false;
+            let dragOffset = {
+                x: 0,
+                y: 0
+            };
+            let pointerTarget = {
+                x: 0,
+                y: 0
+            };
+            let rafId = null;
+
+            function drawLanyard() {
+                const cardW = card.offsetWidth || 244;
+                const rx = pos.x - cardW / 2;
+                const ry = pos.y - 8;
+
+                card.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) rotate(${angle.toFixed(2)}deg)`;
+
+                const dx = pos.x - anchor.x;
+                const dy = pos.y - anchor.y;
+                const dist = Math.hypot(dx, dy);
+                const slack = Math.max(0, REST_LEN - dist);
+                const midX = (anchor.x + pos.x) * 0.5 - vel.x * 1.4;
+                const midY = (anchor.y + pos.y) * 0.5 + slack * 0.7;
+
+                const d = `M ${anchor.x.toFixed(1)} ${anchor.y.toFixed(1)} Q ${midX.toFixed(1)} ${midY.toFixed(1)} ${pos.x.toFixed(1)} ${(pos.y + 4).toFixed(1)}`;
+                strapOuter.setAttribute('d', d);
+                strapInner.setAttribute('d', d);
+            }
+
+            function stopPhysics() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+            }
+
+            function wakePhysics() {
+                if (rafId !== null || !isHeroVisible) return;
+                rafId = requestAnimationFrame(tickPhysics);
+            }
+
+            function tickPhysics() {
+                if (!isHeroVisible) {
+                    stopPhysics();
+                    return;
+                }
+
+                if (isDragging) {
+                    const prevX = pos.x;
+                    const prevY = pos.y;
+
+                    const dxA = pointerTarget.x - anchor.x;
+                    const dyA = pointerTarget.y - anchor.y;
+                    const distA = Math.hypot(dxA, dyA);
+                    const maxPull = 240;
+
+                    let tx = pointerTarget.x;
+                    let ty = pointerTarget.y;
+                    if (distA > maxPull) {
+                        const ratio = maxPull / distA;
+                        tx = anchor.x + dxA * ratio;
+                        ty = anchor.y + dyA * ratio;
+                    }
+
+                    pos.x += (tx - pos.x) * 0.45;
+                    pos.y += (ty - pos.y) * 0.45;
+                    vel.x = (pos.x - prevX) * 0.8;
+                    vel.y = (pos.y - prevY) * 0.8;
+                } else {
+                    vel.y += GRAVITY;
+
+                    const dx = pos.x - anchor.x;
+                    const dy = pos.y - anchor.y;
+                    const dist = Math.hypot(dx, dy) || 0.001;
+
+                    if (dist > REST_LEN) {
+                        const stretch = dist - REST_LEN;
+                        const force = stretch * SPRING_K;
+                        vel.x -= (dx / dist) * force;
+                        vel.y -= (dy / dist) * force;
+                    }
+
+                    vel.x *= DAMPING;
+                    vel.y *= DAMPING;
+                    pos.x += vel.x;
+                    pos.y += vel.y;
+                }
+
+                const strapDx = pos.x - anchor.x;
+                const strapDy = Math.max(pos.y - anchor.y, 20);
+                const targetAngle = -(Math.atan2(strapDx, strapDy) * 180) / Math.PI * 0.8 +
+                    Math.max(-18, Math.min(18, vel.x * 0.9));
+
+                angVel += (targetAngle - angle) * 0.14;
+                angVel *= 0.82;
+                angle += angVel;
+
+                drawLanyard();
+
+                const distFromRest = Math.hypot(pos.x - anchor.x, pos.y - (anchor.y + REST_LEN));
+                const isSettled = !isDragging &&
+                    Math.abs(vel.x) < 0.06 &&
+                    Math.abs(vel.y) < 0.06 &&
+                    Math.abs(angVel) < 0.05 &&
+                    Math.abs(angle) < 0.25 &&
+                    distFromRest < 1.2;
+
+                if (isSettled) {
+                    pos.x = anchor.x;
+                    pos.y = anchor.y + REST_LEN;
+                    vel.x = 0;
+                    vel.y = 0;
+                    angle = 0;
+                    angVel = 0;
+                    drawLanyard();
+                    stopPhysics();
+                    return;
+                }
+
+                rafId = requestAnimationFrame(tickPhysics);
+            }
+
+            function syncLayout(initialKick = false) {
+                const rect = stage.getBoundingClientRect();
+                anchor.x = rect.width / 2;
+                anchor.y = 14;
+                anchorEl.setAttribute('transform', `translate(${anchor.x.toFixed(1)}, 0)`);
+
+                if (initialKick) {
+                    pos.x = anchor.x;
+                    pos.y = anchor.y + REST_LEN;
+                    if (!prefersReducedMotion) {
+                        vel.x = 5.5;
+                        wakePhysics();
+                    } else {
+                        drawLanyard();
+                    }
+                } else {
+                    drawLanyard();
+                    wakePhysics();
+                }
+            }
+
+            syncLayout(true);
+
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => syncLayout(false), 120);
+            });
+
+            card.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('#change-photo-btn')) return;
+                isDragging = true;
+                card.classList.add('is-dragging');
+                card.setPointerCapture(e.pointerId);
+
+                const rect = stage.getBoundingClientRect();
+                const px = e.clientX - rect.left;
+                const py = e.clientY - rect.top;
+
+                dragOffset.x = pos.x - px;
+                dragOffset.y = pos.y - py;
+                pointerTarget.x = pos.x;
+                pointerTarget.y = pos.y;
+                wakePhysics();
+            });
+
+            card.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                const rect = stage.getBoundingClientRect();
+                pointerTarget.x = e.clientX - rect.left + dragOffset.x;
+                pointerTarget.y = e.clientY - rect.top + dragOffset.y;
+            });
+
+            function releaseCard(e) {
+                if (!isDragging) return;
+                isDragging = false;
+                card.classList.remove('is-dragging');
+                if (card.hasPointerCapture(e.pointerId)) {
+                    card.releasePointerCapture(e.pointerId);
+                }
+                wakePhysics();
+            }
+
+            card.addEventListener('pointerup', releaseCard);
+            card.addEventListener('pointercancel', releaseCard);
+
+            card.addEventListener('pointerenter', (e) => {
+                if (e.pointerType === 'mouse' && !isDragging && !prefersReducedMotion) {
+                    vel.x += 2.2;
+                    wakePhysics();
+                }
+            });
+
+            /* -----------------------------------------
+               6. INTERSECTION OBSERVER (HERO & REVEAL)
+               ----------------------------------------- */
+            if ('IntersectionObserver' in window) {
+                const heroObserver = new IntersectionObserver(
+                    (entries) => {
+                        isHeroVisible = entries[0].isIntersecting;
+                        if (!isHeroVisible) {
+                            stopPhysics();
+                            clearTimeout(typeTimer);
+                        } else if (!prefersReducedMotion) {
+                            clearTimeout(typeTimer);
+                            typeTimer = setTimeout(stepTypewriter, 600);
+                        }
+                    }, {
+                        threshold: 0.05
+                    }
+                );
+                heroObserver.observe(heroSection);
+
+                const revealObserver = new IntersectionObserver(
+                    (entries, obs) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, {
+                        threshold: 0.12
+                    }
+                );
+
+                document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+            } else {
+                document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
+            }
+
+            /* -----------------------------------------
+               7. MODAL DETAIL PROGRAM GIZI
+               ----------------------------------------- */
+            const programData = {
+                'meal-prep': {
+                    tag: 'Meal Plan • 7 Hari',
+                    title: 'Panduan "Isi Piringku" & Meal Prep 7 Hari',
+                    desc: 'Panduan praktis menyusun porsi makan seimbang harian dengan bahan lokal yang mudah dijangkau, cocok untuk pekerja sibuk maupun keluarga.',
+                    points: [
+                        'Komposisi porsi Karbohidrat, Protein, Sayur, dan Buah sesuai pedoman Isi Piringku.',
+                        'Daftar belanja mingguan dan tips penyimpanan bahan agar tetap segar.',
+                        'Pilihan menu fleksibel yang bisa disesuaikan dengan preferensi rasa dan anggaran.'
+                    ]
+                },
+                'nutrilog': {
+                    tag: 'Analisis Gizi • Harian',
+                    title: 'NutriLog — Peta Makro & Hidrasi Harian',
+                    desc: 'Alat bantu pencatatan harian yang ramah visual untuk memahami pola asupan makronutrien dan kecukupan cairan tanpa membuat stres.',
+                    points: [
+                        'Pemetaan sederhana Karbohidrat, Protein, Lemak Sehat, dan Serat.',
+                        'Pengingat target hidrasi harian agar tubuh tetap fokus dan bugar.',
+                        'Evaluasi mingguan untuk mengenali kebiasaan makan yang perlu diperbaiki.'
+                    ]
+                },
+                'buku-saku': {
+                    tag: 'E-Booklet • Literasi Gizi',
+                    title: 'Buku Saku MPASI & Mitos vs Fakta Diet',
+                    desc: 'Bacaan ringkas bernuansa hangat yang menggabungkan panduan gizi keluarga dengan pelurusan mitos diet populer berbasis bukti ilmiah.',
+                    points: [
+                        'Panduan tekstur, frekuensi, dan variasi menu MPASI sesuai usia si kecil.',
+                        'Bedah mitos vs fakta seputar karbohidrat malam, gula, dan tren diet instan.',
+                        'Disusun dengan bahasa yang mudah dipahami serta referensi jurnal terpercaya.'
+                    ]
+                }
+            };
+
+            const modalEl = document.getElementById('program-modal');
+            const modalTag = document.getElementById('modal-tag');
+            const modalTitle = document.getElementById('modal-title');
+            const modalDesc = document.getElementById('modal-desc');
+            const modalPoints = document.getElementById('modal-points');
+            const modalCloseBtn = document.getElementById('modal-close-btn');
+            const modalCtaBtn = document.getElementById('modal-cta-btn');
+
+            function openProgramModal(key) {
+                const data = programData[key];
+                if (!data) return;
+                modalTag.textContent = data.tag;
+                modalTitle.textContent = data.title;
+                modalDesc.textContent = data.desc;
+                modalPoints.innerHTML = data.points
+                    .map((pt) => `<li><span>✦</span><span>${pt}</span></li>`)
+                    .join('');
+                modalEl.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeProgramModal() {
+                modalEl.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+
+            document.querySelectorAll('.detail-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    openProgramModal(btn.getAttribute('data-program'));
+                });
+            });
+
+            modalCloseBtn.addEventListener('click', closeProgramModal);
+            modalCtaBtn.addEventListener('click', closeProgramModal);
+            modalEl.addEventListener('click', (e) => {
+                if (e.target === modalEl) closeProgramModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modalEl.classList.contains('open')) {
+                    closeProgramModal();
+                }
+            });
+
+            /* -----------------------------------------
+               8. CATATAN GIZI & KUTIPAN BUKU INTERAKTIF
+               ----------------------------------------- */
+            const dailyTips = [
+                '"Pola makan sehat bukan soal kesempurnaan di satu kali makan, melainkan konsistensi kecil yang diulang setiap hari."',
+                'Tips Gizi: Sertakan minimal satu porsi protein dan serat di setiap waktu makan utama agar kenyang lebih stabil.',
+                '"Membaca buku memberi nutrisi bagi pikiran, sebagaimana makanan bergizi memberi energi bagi tubuh."',
+                'Tips Hidrasi: Minum segelas air putih setelah bangun tidur membantu mengembalikan cairan tubuh secara alami.',
+                'Perbanyak minum air putih. Jangan cuma haus kasih sayang, tubuhmu juga butuh cairan.',
+                'Konsumsi protein setiap hari. Telur, ikan, ayam, tahu, dan tempe membantu pertumbuhan serta memperbaiki jaringan tubuh.',
+                'Tips Sehat: Biasakan membaca label makanan. Perhatikan kandungan gula, garam, dan lemak sebelum membeli makanan kemasan.',
+                'Kurangi makanan terlalu manis. Terlalu banyak gula dapat meningkatkan risiko diabetes bukan membuat kamu menjadi cute.',
+                'Tips Gizi: Tidak perlu takut karbohidrat—pilih sumber karbohidrat kompleks dan perhatikan keseimbangan porsinya.'
+            ];
+            let currentTipIdx = 0;
+            const tipTextEl = document.getElementById('daily-tip-text');
+            const shuffleTipBtn = document.getElementById('shuffle-tip-btn');
+
+            shuffleTipBtn.addEventListener('click', () => {
+                tipTextEl.classList.add('is-switching');
+                setTimeout(() => {
+                    currentTipIdx = (currentTipIdx + 1) % dailyTips.length;
+                    tipTextEl.textContent = dailyTips[currentTipIdx];
+                    tipTextEl.classList.remove('is-switching');
+                }, 180);
+            });
+
+            /* -----------------------------------------
+               9. REFLEKSI & CATATAN (LOCALSTORAGE)
+               ----------------------------------------- */
+            const STORAGE_KEY = 'qeeqow_reflections_v1';
+
+            // Edit teks bawaan di bawah ini jika ingin mengganti langsung di kode HTML:
+            const DEFAULT_REFLECTIONS = {
+                change: [
+                    'Mengurangi kebiasaan menunda waktu istirahat malam agar kualitas tidur lebih terjaga.',
+                    'Mengurangi prasangka buruk sama orang - orang.',
+                    'Tidak membandingkan kehidupan sendiri dengan kehidupan orang lain. Setiap orang punya waktunya masing-masing, jalan hidup & takdirnya. Jangan sibuk melihat pencapaian orang sampai lupa menghargai proses diri sendiri. Pelan-pelan saja, yang penting tetap berjalan dan tidak menyerah.',
+                    'Menghargai diri sendiri. Jangan terlalu sibuk menyenangkan orang lain sampai lupa membahagiakan diri sendiri. Boleh peduli kepada orang lain, tetapi jangan sampai mengorbankan ketenangan diri. Ingat, kita juga berhak dihargai dan diperlakukan dengan baik. SOOOO JANGAN LUPA SELF REWARD',
+                    'Belajar untuk lebih sabar & mengatur emosi kaya bercandaan orang lain yang mungkin itu menyakiti qeeqow tapi menurut dia bercanda jangan dimasukan ke hati kecuali berlebihan tonjok aja.',
+                    'Jangan banyak overthinking dan menyalahkan diri sendiri.',
+                    'Menjadi lebih dewasa dalam menghadapi masalah. Tidak semua perdebatan harus dimenangkan, tidak semua omongan harus dibalas, dan tidak semua orang harus diberi penjelasan. Terkadang memilih diam bukan berarti kalah, tetapi karena kita tahu mana yang layak mendapatkan energi kita..',
+                    'Belajar menjaga ucapan, karena terkadang kita menganggap perkataan sendiri hanya candaan, tetapi orang lain bisa mengingatnya sebagai luka. Sebelum berbicara, pikirkan dulu apakah perkataan itu pantas disampaikan. Jangan sampai niatnya bercanda, tetapi akhirnya membuat orang lain kecewa.. JANGAN CUH CUH CUH COEIH',
+                    'Belajar menerima kritik tanpa harus merasa diserang. Tidak semua orang yang mengkritik berarti membenci kita. Terkadang ada hal dalam diri kita yang memang perlu diperbaiki. Jadi, jangan langsung panas kalau dikasih masukan. Anggap aja lagi update versi diri sendiri. Wkwk..',
+                    'Belajar menjadi pribadi yang lebih baik, jangan merasa diri selalu benar. Kalau salah, akui. Kalau ditegur, dengarkan. Jangan malah marah ketika orang lain mengingatkan. Ingat, tujuan orang menegur bukan selalu untuk menjatuhkan, terkadang justru karena mereka ingin kita menjadi lebih baik..',
+                    'Belajar menerima kenyataan karena ga semuanya yang ada di dunia ini berjalan sejalan dengan kemauan kamu , kaya soal pertemananmu yang pernah diceritakan atau hal lainnya.',
+                    'Mengatur batas waktu layar (screen time) sebelum tidur agar fokus membaca buku lebih maksimal.'
+                ],
+                keep: [
+                    'Semangat berbagi edukasi gizi berbasis sains dengan bahasa yang hangat dan mudah dipahami.',
+                    'Kebiasaan meluangkan waktu membaca buku setiap minggu untuk memperluas wawasan.',
+                    'Prinsip yang sudah qeeqow punya selama ini apabila itu dalam hal baik.',
+                     'Cara qeeqow bergawl, berteman , dan menerapkan batasan baik sesame jenis atau lawan jenis.',
+                     'semangat qeeqow dalam belajar karena dari yang saya lihat dan tahu qeeqow ini anaknya gampang penasaran.. cara qeeqow menghargai, menghormati sesama manusia.',
+                     'qeeqow yang ceria , qeeqow yang tengil itu gaboleh sih berubah .',
+                     'Motivasi,Semangat & mental yang sudah ditempa dari dulu harus tetap ada atau bahkan jauh lebih baik lagi .',
+                    'terakhir banget nih yang bener bener harus dipertahankan ituu qeeqow yang keren , yang kuat , yang rajin , yang cantik, yang imut, yang pintar, yang sopan, yang santun, yang gemes, yang lucu CUHHHHHHHHHH sudah melewati segala hal yang terjadi dalam kehidupan yang negbuat versi terbaik qeeqow hari ini dan setiap harinya untuk menjadi lebih baik dan terus jadi yang terbaik.'
+                ]
+            };
+
+            function loadReflections() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        const parsed = JSON.parse(saved);
+                        if (Array.isArray(parsed.change) && Array.isArray(parsed.keep)) {
+                            return parsed;
+                        }
+                    }
+                } catch (err) {
+                    // Abaikan jika localStorage tidak tersedia
+                }
+                return {
+                    change: [...DEFAULT_REFLECTIONS.change],
+                    keep: [...DEFAULT_REFLECTIONS.keep]
+                };
+            }
+
+            let reflections = loadReflections();
+
+            function saveReflections() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(reflections));
+                } catch (err) {
+                    // Abaikan error penyimpanan
+                }
+            }
+
+            function renderReflectionList(type) {
+                const listEl = document.getElementById(type === 'change' ? 'list-change' : 'list-keep');
+                const items = reflections[type];
+                const badgeBg = type === 'change' ? 'var(--peach)' : 'var(--mint)';
+
+                listEl.innerHTML = '';
+
+                if (items.length === 0) {
+                    const emptyLi = document.createElement('li');
+                    emptyLi.className = 'reflection-empty';
+                    emptyLi.textContent = 'Belum ada catatan. Tambahkan kalimat baru di bawah ini.';
+                    listEl.appendChild(emptyLi);
+                    return;
+                }
+
+                items.forEach((text, index) => {
+                    const li = document.createElement('li');
+                    li.className = 'reflection-item';
+
+                    const mainDiv = document.createElement('div');
+                    mainDiv.className = 'reflection-item-main';
+
+                    const numSpan = document.createElement('span');
+                    numSpan.className = 'reflection-num';
+                    numSpan.style.background = badgeBg;
+                    numSpan.textContent = String(index + 1);
+
+                    const textSpan = document.createElement('span');
+                    textSpan.className = 'reflection-text';
+                    textSpan.textContent = text;
+                    textSpan.title = 'Klik untuk mengedit kalimat';
+
+                    const actionsDiv = document.createElement('div');
+                    actionsDiv.className = 'reflection-item-actions';
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.className = 'icon-action-btn';
+                    editBtn.setAttribute('aria-label', 'Edit kalimat');
+                    editBtn.textContent = '✎';
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'icon-action-btn icon-action-btn--del';
+                    delBtn.setAttribute('aria-label', 'Hapus kalimat');
+                    delBtn.textContent = '✕';
+
+                    function startInlineEdit() {
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.className = 'reflection-edit-input';
+                        input.value = reflections[type][index];
+
+                        let finished = false;
+
+                        function commitEdit() {
+                            if (finished) return;
+                            finished = true;
+                            const val = input.value.trim();
+                            if (val) {
+                                reflections[type][index] = val;
+                                saveReflections();
+                                showToast('✓ Catatan berhasil diperbarui');
+                            }
+                            renderReflectionList(type);
+                        }
+
+                        input.addEventListener('blur', commitEdit);
+                        input.addEventListener('keydown', (ev) => {
+                            if (ev.key === 'Enter') {
+                                ev.preventDefault();
+                                commitEdit();
+                            } else if (ev.key === 'Escape') {
+                                finished = true;
+                                renderReflectionList(type);
+                            }
+                        });
+
+                        mainDiv.replaceChild(input, textSpan);
+                        input.focus();
+                        input.select();
+                    }
+
+                    textSpan.addEventListener('click', startInlineEdit);
+                    editBtn.addEventListener('click', startInlineEdit);
+
+                    delBtn.addEventListener('click', () => {
+                        reflections[type].splice(index, 1);
+                        saveReflections();
+                        renderReflectionList(type);
+                        showToast('✓ Catatan dihapus');
+                    });
+
+                    mainDiv.appendChild(numSpan);
+                    mainDiv.appendChild(textSpan);
+                    actionsDiv.appendChild(editBtn);
+                    actionsDiv.appendChild(delBtn);
+
+                    li.appendChild(mainDiv);
+                    li.appendChild(actionsDiv);
+                    listEl.appendChild(li);
+                });
+            }
+
+            function bindAddForm(type) {
+                const formEl = document.getElementById(type === 'change' ? 'form-change' : 'form-keep');
+                const inputEl = document.getElementById(type === 'change' ? 'input-change' : 'input-keep');
+
+                formEl.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const val = inputEl.value.trim();
+                    if (!val) return;
+                    reflections[type].push(val);
+                    saveReflections();
+                    renderReflectionList(type);
+                    inputEl.value = '';
+                    showToast('✓ Catatan baru ditambahkan!');
+                });
+            }
+
+            renderReflectionList('change');
+            renderReflectionList('keep');
+            bindAddForm('change');
+            bindAddForm('keep');
+
+            // Tombol Salin Semua Catatan
+            const copyNotesBtn = document.getElementById('copy-notes-btn');
+            copyNotesBtn.addEventListener('click', () => {
+                const changeText = reflections.change.length ?
+                    reflections.change.map((t, i) => `${i + 1}. ${t}`).join('\n') :
+                    '- (Belum ada catatan)';
+                const keepText = reflections.keep.length ?
+                    reflections.keep.map((t, i) => `${i + 1}. ${t}`).join('\n') :
+                    '- (Belum ada catatan)';
+
+                const fullText = `HAL YANG PERLU DIRUBAH:\n${changeText}\n\nHAL YANG TIDAK PERLU DIRUBAH:\n${keepText}`;
+                const temp = document.createElement('textarea');
+                temp.value = fullText;
+                temp.style.position = 'fixed';
+                temp.style.opacity = '0';
+                document.body.appendChild(temp);
+                temp.select();
+                document.execCommand('copy');
+                document.body.removeChild(temp);
+                showToast('✓ Semua catatan berhasil disalin ke clipboard!');
+            });
+
+            // Tombol Reset Contoh
+            const resetNotesBtn = document.getElementById('reset-notes-btn');
+            resetNotesBtn.addEventListener('click', () => {
+                reflections = {
+                    change: [...DEFAULT_REFLECTIONS.change],
+                    keep: [...DEFAULT_REFLECTIONS.keep]
+                };
+                saveReflections();
+                renderReflectionList('change');
+                renderReflectionList('keep');
+                showToast('↺ Daftar catatan dikembalikan ke contoh awal');
+            });
+        });
+    </script>
+</body>
+
+</html>
